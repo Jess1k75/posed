@@ -4,7 +4,92 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>POSED. — Your personal photo inspiration</title>
-  <link rel="stylesheet" href="css/style.css">
+  <style>
+:root {
+  --fundo: #F3EFE8;
+  --cartao: #FFFFFF;
+  --texto: #40372F;
+  --detalhe: #A28E7B;
+  --borda: #E2DACF;
+  --titulo: "Cormorant Garamond", Didot, "Bodoni MT", "Palatino Linotype", Georgia, serif;
+  --corpo: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--fundo); color: var(--texto); font: 15px/1.6 var(--corpo); }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--detalhe); outline-offset: 3px; }
+
+.topo {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  padding: 24px max(20px, 5vw); border-bottom: 1px solid var(--borda);
+}
+.marca { font: 32px/1 var(--titulo); letter-spacing: .12em; }
+.marca small { display: block; font: 12px var(--corpo); letter-spacing: 0; color: var(--detalhe); margin-top: 6px; }
+nav { display: flex; gap: 24px; }
+nav a { padding: 4px 0; border-bottom: 1px solid transparent; }
+nav a.ativo { border-color: var(--texto); }
+
+main { max-width: 1200px; margin: auto; padding: 40px max(20px, 4vw) 80px; }
+h1 { font: 400 clamp(36px, 6vw, 56px)/1.1 var(--titulo); overflow-wrap: anywhere; }
+h2 { font: 400 28px var(--titulo); }
+.sub { color: var(--detalhe); }
+.barra { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 32px; }
+.barra input { flex: 1; min-width: 220px; }
+
+input, textarea {
+  width: 100%; font: inherit; color: inherit; background: var(--cartao);
+  border: 1px solid var(--borda); border-radius: 8px; padding: 11px 14px;
+}
+textarea { resize: vertical; }
+label { display: block; font-size: 13px; }
+label input, label textarea { margin-top: 4px; }
+
+.botao {
+  font: inherit; cursor: pointer; padding: 11px 22px; border-radius: 40px;
+  border: 1px solid var(--texto); background: var(--texto); color: #fff; transition: opacity .2s;
+}
+.botao.claro { background: transparent; color: var(--texto); border-color: var(--detalhe); }
+.botao:hover { opacity: .8; }
+.botao:disabled { opacity: .5; cursor: wait; }
+.link { font: inherit; font-size: 13px; background: none; border: 0; color: var(--detalhe); cursor: pointer; text-decoration: underline; padding: 6px 0; }
+.link:hover { color: var(--texto); }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 28px 20px; margin-bottom: 40px; }
+.cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; padding: 10px; overflow-wrap: anywhere; }
+.cartao .abrir { display: block; width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.moldura { display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; background: var(--fundo); border-radius: 4px; color: var(--detalhe); }
+.pasta .moldura { border-radius: 999px 999px 4px 4px; } /* capa em forma de espelho */
+.moldura img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.abrir:hover img { transform: scale(1.03); }
+.cartao strong { display: block; font: 22px/1.3 var(--titulo); margin-top: 10px; }
+.cartao span.sub { font-size: 13px; }
+.cartao .rodape { display: flex; gap: 16px; border-top: 1px solid var(--borda); margin-top: 8px; }
+.vazio { text-align: center; padding: 60px 20px; color: var(--detalhe); }
+
+dialog {
+  margin: auto; width: min(440px, 94vw); max-height: 92vh; overflow: auto; padding: 24px;
+  border: 1px solid var(--borda); border-radius: 14px; background: var(--fundo); color: var(--texto);
+}
+dialog[open] { animation: surgir .25s ease; }
+dialog::backdrop { background: rgba(64, 55, 47, .55); }
+dialog.grande { width: min(940px, 94vw); }
+dialog form, .campos { display: flex; flex-direction: column; gap: 14px; }
+.grande form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+#foto-grande { width: 100%; max-height: 80vh; object-fit: contain; background: var(--cartao); padding: 10px; border-radius: 8px; }
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+#aviso { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--texto); color: #fff; padding: 10px 20px; border-radius: 30px; opacity: 0; pointer-events: none; transition: opacity .3s; width: max-content; max-width: 90vw; }
+#aviso.visivel { opacity: 1; }
+dialog #aviso { bottom: 12px; }
+
+@keyframes surgir { from { opacity: 0; transform: translateY(10px); } }
+@media (max-width: 700px) {
+  .grande form { grid-template-columns: 1fr; }
+  #foto-grande { max-height: 50vh; }
+  input, textarea { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
 </head>
 <body>
   <header class="topo">
@@ -53,9 +138,337 @@
   <p id="aviso" role="status"></p>
 
   <!-- A ordem importa -->
-  <script src="js/database.js"></script>
-  <script src="js/folders.js"></script>
-  <script src="js/photos.js"></script>
-  <script src="js/app.js"></script>
+  <script>
+// Tudo que conversa com o IndexedDB (o banco de dados do navegador)
+let db;
+
+function abrirBanco() {
+  return new Promise((resolve, reject) => {
+    const pedido = indexedDB.open('posed', 1);
+    pedido.onupgradeneeded = () => {
+      pedido.result.createObjectStore('pastas', { keyPath: 'id' });
+      pedido.result.createObjectStore('fotos', { keyPath: 'id' });
+    };
+    pedido.onsuccess = () => { db = pedido.result; resolve(); };
+    pedido.onerror = () => reject(pedido.error);
+  });
+}
+
+// Executa uma operação e só confirma quando os dados foram mesmo gravados
+function transacao(lojas, modo, acao) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(lojas, modo);
+    const pedido = acao(tx);
+    tx.oncomplete = () => resolve(pedido && pedido.result);
+    tx.onabort = () => reject(tx.error);
+  });
+}
+
+const listar = loja => transacao(loja, 'readonly', tx => tx.objectStore(loja).getAll());
+const buscar = (loja, id) => transacao(loja, 'readonly', tx => tx.objectStore(loja).get(id));
+const gravar = (loja, item) => transacao(loja, 'readwrite', tx => tx.objectStore(loja).put(item));
+const apagar = (loja, id) => transacao(loja, 'readwrite', tx => tx.objectStore(loja).delete(id));
+
+// Apaga a pasta e todas as fotos dela de uma só vez
+function apagarPasta(id) {
+  return transacao(['pastas', 'fotos'], 'readwrite', tx => {
+    tx.objectStore('pastas').delete(id);
+    const fotos = tx.objectStore('fotos');
+    fotos.getAll().onsuccess = e =>
+      e.target.result.filter(f => f.pastaId === id).forEach(f => fotos.delete(f.id));
+  });
+}
+
+const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+</script>
+  <script>
+// Pastas: cartões, criação, edição e exclusão
+let pastaEmEdicao = null;
+
+function cartaoPasta(pasta, fotos) {
+  const daPasta = fotos.filter(f => f.pastaId === pasta.id);
+  const capa = pasta.capa || (daPasta[0] && daPasta[0].imagem); // sem capa, usa a 1ª foto
+  const total = daPasta.length;
+  return `
+    <article class="cartao pasta">
+      <a class="abrir" href="#/folder/${pasta.id}">
+        <div class="moldura">${capa ? `<img src="${criarUrl(capa)}" alt="">` : 'Sem capa'}</div>
+        <strong>${limpar(pasta.nome)}</strong>
+        <span class="sub">${total} ${total === 1 ? 'foto' : 'fotos'}</span>
+      </a>
+      <div class="rodape">
+        <button class="link" data-acao="editar-pasta" data-id="${pasta.id}">Editar</button>
+        <button class="link" data-acao="excluir-pasta" data-id="${pasta.id}">Excluir</button>
+      </div>
+    </article>`;
+}
+
+async function abrirDialogoPasta(id) {
+  pastaEmEdicao = id ? await buscar('pastas', id) : null;
+  $('#form-pasta').reset();
+  $('#titulo-dialogo-pasta').textContent = id ? 'Editar pasta' : 'Nova pasta';
+  if (pastaEmEdicao) $('#form-pasta').elements.nome.value = pastaEmEdicao.nome;
+  $('#dialogo-pasta').showModal();
+}
+
+async function salvarPasta(evento) {
+  evento.preventDefault();
+  const campos = evento.target.elements;
+  const nome = campos.nome.value.trim();
+  if (!nome) return avisar('Digite um nome para a pasta.');
+  const pasta = pastaEmEdicao || { id: novoId(), criada: Date.now(), capa: null };
+  pasta.nome = nome;
+  if (campos.capa.files[0]) pasta.capa = campos.capa.files[0]; // grava o próprio arquivo
+  try {
+    await gravar('pastas', pasta);
+    $('#dialogo-pasta').close();
+    mostrarTela();
+  } catch (erro) { mostrarErro(erro); }
+}
+
+async function excluirPasta(id) {
+  const pasta = await buscar('pastas', id);
+  if (!confirm(`Excluir a pasta "${pasta.nome}" e todas as fotos dela?`)) return;
+  try {
+    await apagarPasta(id);
+    mostrarTela();
+  } catch (erro) { mostrarErro(erro); }
+}
+</script>
+  <script>
+// Fotografias: cartões, envio, detalhes, favoritos e exclusão
+let fotoAberta = null;
+let urlFotoAberta = '';
+let alterado = false;
+
+function cartaoFoto(foto) {
+  return `
+    <article class="cartao">
+      <button class="abrir" data-acao="abrir-foto" data-id="${foto.id}">
+        <div class="moldura"><img src="${criarUrl(foto.imagem)}" alt="" loading="lazy"></div>
+        <strong>${foto.favorita ? '♥ ' : ''}${limpar(foto.titulo || 'Sem título')}</strong>
+        <span class="sub">${limpar(foto.musica)}</span>
+      </button>
+    </article>`;
+}
+
+async function adicionarFotos(input, pastaId) {
+  const arquivos = [...input.files];
+  if (!arquivos.length) return;
+  try {
+    for (const [i, arquivo] of arquivos.entries()) {
+      avisar(`Salvando foto ${i + 1} de ${arquivos.length}…`);
+      // cada foto é um registro separado, com seus próprios textos
+      await gravar('fotos', {
+        id: novoId(), pastaId, imagem: arquivo, criada: Date.now() + i,
+        titulo: '', descricao: '', musica: '', observacoes: '', favorita: false
+      });
+    }
+    avisar('Fotos salvas.');
+  } catch (erro) { mostrarErro(erro); }
+  input.value = '';
+  mostrarTela();
+}
+
+function atualizarBotaoFavorito() {
+  $('#btn-favoritar').textContent = fotoAberta.favorita ? '♥ Favorita' : '♡ Favoritar';
+}
+
+async function abrirFoto(id) {
+  fotoAberta = await buscar('fotos', id);
+  const campos = $('#form-foto').elements;
+  for (const nome of ['titulo', 'descricao', 'musica', 'observacoes']) campos[nome].value = fotoAberta[nome];
+  URL.revokeObjectURL(urlFotoAberta);
+  urlFotoAberta = URL.createObjectURL(fotoAberta.imagem);
+  $('#foto-grande').src = urlFotoAberta;
+  alterado = false;
+  atualizarBotaoFavorito();
+  $('#dialogo-foto').showModal();
+}
+
+async function salvarFoto(evento) {
+  evento.preventDefault();
+  const campos = evento.target.elements;
+  for (const nome of ['titulo', 'descricao', 'musica', 'observacoes']) fotoAberta[nome] = campos[nome].value.trim();
+  try {
+    await gravar('fotos', fotoAberta);
+    alterado = false;
+    $('#dialogo-foto').close();
+    avisar('Alterações salvas.');
+    mostrarTela();
+  } catch (erro) { mostrarErro(erro); }
+}
+
+async function favoritar() {
+  try {
+    // relê do banco para mudar só o favorito
+    const salva = await buscar('fotos', fotoAberta.id);
+    salva.favorita = !salva.favorita;
+    await gravar('fotos', salva);
+    fotoAberta.favorita = salva.favorita;
+    atualizarBotaoFavorito();
+    mostrarTela();
+  } catch (erro) { mostrarErro(erro); }
+}
+
+async function excluirFoto() {
+  if (!confirm('Excluir esta inspiração?')) return;
+  try {
+    await apagar('fotos', fotoAberta.id);
+    alterado = false;
+    $('#dialogo-foto').close();
+    mostrarTela();
+  } catch (erro) { mostrarErro(erro); }
+}
+
+function fecharFoto() {
+  if (alterado && !confirm('Fechar sem salvar as alterações?')) return;
+  alterado = false;
+  $('#dialogo-foto').close();
+}
+</script>
+  <script>
+// Navegação entre telas, pesquisa e eventos
+const $ = seletor => document.querySelector(seletor);
+let urls = [];
+let versaoTela = 0;
+let cronometro;
+
+// Impede que um texto digitado vire código HTML
+const limpar = texto => String(texto).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+// Ignora maiúsculas e acentos na pesquisa
+const normalizar = texto => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+function criarUrl(arquivo) { // endereço temporário só para exibir; o que fica salvo é o arquivo
+  const url = URL.createObjectURL(arquivo);
+  urls.push(url);
+  return url;
+}
+
+function avisar(mensagem) {
+  const aviso = $('#aviso');
+  ($('dialog[open]') || document.body).append(aviso);
+  aviso.textContent = mensagem;
+  aviso.classList.add('visivel');
+  clearTimeout(cronometro);
+  cronometro = setTimeout(() => aviso.classList.remove('visivel'), 3000);
+}
+
+function mostrarErro(erro) {
+  console.error(erro);
+  avisar(erro && erro.name === 'QuotaExceededError'
+    ? 'Sem espaço no navegador. Libere espaço no computador.'
+    : 'Não foi possível concluir. Tente novamente.');
+}
+
+const rota = () => {
+  const [, tela, id] = location.hash.split('/');
+  return { tela: tela || 'home', id };
+};
+const grade = cartoes => `<div class="grade">${cartoes.join('')}</div>`;
+const vazio = texto => `<p class="vazio">${texto}</p>`;
+
+// Monta o título e os botões de cada tela
+async function mostrarCabecalho() {
+  const { tela, id } = rota();
+  let html = '';
+  if (tela === 'home') {
+    html = `<h1>My collections</h1><p class="sub">Suas inspirações em um só lugar</p>
+      <div class="barra">
+        <input type="search" id="pesquisa" placeholder="Pesquisar pasta, título, pose ou música" aria-label="Pesquisar">
+        <button class="botao" data-acao="nova-pasta">+ Nova pasta</button>
+      </div>`;
+  } else if (tela === 'favorites') {
+    html = `<h1>Favorites</h1><p class="sub">As fotos que você mais ama</p><div class="barra"></div>`;
+  } else {
+    const pasta = await buscar('pastas', id);
+    if (!pasta) { location.hash = '#/'; return; }
+    html = `<a class="link" href="#/">← Voltar</a><h1>${limpar(pasta.nome)}</h1>
+      <div class="barra">
+        <label class="botao" tabindex="0">+ Adicionar fotos
+          <input type="file" id="novas-fotos" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+        </label>
+      </div>`;
+  }
+  $('#cabecalho').innerHTML = html;
+  $('#nav-pastas').classList.toggle('ativo', tela !== 'favorites');
+  $('#nav-favoritos').classList.toggle('ativo', tela === 'favorites');
+}
+
+// Desenha os cartões (o cabeçalho fica parado enquanto você pesquisa)
+async function mostrarTela() {
+  const versao = ++versaoTela;
+  const [pastas, fotos] = await Promise.all([listar('pastas'), listar('fotos')]);
+  if (versao !== versaoTela) return; // chegou um pedido mais novo
+  const { tela, id } = rota();
+  const antigas = urls;
+  urls = [];
+  pastas.sort((a, b) => a.criada - b.criada);
+  fotos.sort((a, b) => a.criada - b.criada);
+  let html;
+
+  if (tela === 'favorites') {
+    const favoritas = fotos.filter(f => f.favorita);
+    html = favoritas.length ? grade(favoritas.map(cartaoFoto))
+      : vazio('Nenhuma favorita ainda. Abra uma foto e toque em "Favoritar".');
+  } else if (tela === 'folder') {
+    const daPasta = fotos.filter(f => f.pastaId === id);
+    html = daPasta.length ? grade(daPasta.map(cartaoFoto))
+      : vazio('Esta pasta está vazia. Use "Adicionar fotos" para começar.');
+  } else {
+    const termo = normalizar($('#pesquisa') ? $('#pesquisa').value.trim() : '');
+    const combina = (...textos) => normalizar(textos.join(' ')).includes(termo);
+    const achadas = pastas.filter(p => combina(p.nome));
+    html = achadas.length ? grade(achadas.map(p => cartaoPasta(p, fotos))) : '';
+    if (termo) {
+      const inspiracoes = fotos.filter(f => combina(f.titulo, f.descricao, f.musica));
+      if (inspiracoes.length) html += `<h2>Inspirações</h2>` + grade(inspiracoes.map(cartaoFoto));
+    }
+    html = html || vazio(termo ? 'Nada encontrado. Tente outra palavra.' : 'Você ainda não tem pastas. Crie a primeira em "+ Nova pasta".');
+  }
+  $('#grade').innerHTML = html;
+  antigas.forEach(url => URL.revokeObjectURL(url));
+}
+
+async function navegar() {
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  alterado = false;
+  await mostrarCabecalho();
+  await mostrarTela();
+}
+
+document.addEventListener('click', e => {
+  const alvo = e.target.closest('[data-acao]');
+  if (!alvo) return;
+  const { acao, id } = alvo.dataset;
+  if (acao === 'nova-pasta') abrirDialogoPasta();
+  if (acao === 'editar-pasta') abrirDialogoPasta(id);
+  if (acao === 'excluir-pasta') excluirPasta(id);
+  if (acao === 'abrir-foto') abrirFoto(id);
+});
+document.addEventListener('input', e => { if (e.target.id === 'pesquisa') mostrarTela(); });
+document.addEventListener('change', e => { if (e.target.id === 'novas-fotos') adicionarFotos(e.target, rota().id); });
+// permite usar "Adicionar fotos" pelo teclado
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('label.botao')) e.target.click();
+});
+
+$('#form-pasta').addEventListener('submit', salvarPasta);
+$('#form-foto').addEventListener('submit', salvarFoto);
+$('#form-foto').addEventListener('input', () => { alterado = true; });
+$('#btn-favoritar').addEventListener('click', favoritar);
+$('#btn-excluir-foto').addEventListener('click', excluirFoto);
+$('#dialogo-pasta [data-fechar]').addEventListener('click', () => $('#dialogo-pasta').close());
+$('#dialogo-foto [data-fechar]').addEventListener('click', fecharFoto);
+$('#dialogo-foto').addEventListener('cancel', e => { e.preventDefault(); fecharFoto(); }); // tecla Esc
+window.addEventListener('hashchange', navegar);
+
+abrirBanco().then(() => {
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); // pede para não apagar os dados
+  navegar();
+}).catch(() => {
+  $('#grade').innerHTML = vazio('Não foi possível abrir o armazenamento. Use o Chrome ou o Edge, fora da janela anônima.');
+});
+</script>
 </body>
 </html>
