@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POSED. — Your personal photo inspiration</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#/">POSED.<small>Your personal photo inspiration.</small></a>
+    <nav>
+      <a href="#/" id="nav-pastas">Collections</a>
+      <a href="#/favorites" id="nav-favoritos">♡ Favorites</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="cabecalho"></div>
+    <div id="grade"></div>
+  </main>
+
+  <dialog id="dialogo-pasta">
+    <form id="form-pasta">
+      <h2 id="titulo-dialogo-pasta">Nova pasta</h2>
+      <label>Nome da pasta <input name="nome" required maxlength="60"></label>
+      <label>Imagem de capa <input name="capa" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+      <div class="acoes">
+        <button type="button" class="botao claro" data-fechar>Cancelar</button>
+        <button class="botao">Salvar pasta</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialogo-foto" class="grande">
+    <form id="form-foto">
+      <img id="foto-grande" alt="Fotografia da inspiração">
+      <div class="campos">
+        <label>Título da inspiração <input name="titulo" maxlength="100"></label>
+        <label>Descrição da pose <textarea name="descricao" rows="4" placeholder="Como reproduzir esta foto"></textarea></label>
+        <label>Música <input name="musica" placeholder="Artista — nome da música"></label>
+        <label>Observações <textarea name="observacoes" rows="3"></textarea></label>
+        <div class="acoes">
+          <button type="button" class="botao claro" id="btn-favoritar"></button>
+          <button class="botao">Salvar alterações</button>
+          <button type="button" class="botao claro" data-fechar>Fechar</button>
+          <button type="button" class="link" id="btn-excluir-foto">Excluir inspiração</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <p id="aviso" role="status"></p>
+
+  <!-- A ordem importa -->
+  <script src="js/database.js"></script>
+  <script src="js/folders.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
